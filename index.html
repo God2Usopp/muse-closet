@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Muse · 星光衣橱</title>
+    <link rel="stylesheet" href="style.css" />
+    <meta
+      name="description"
+      content="和清岚一起试穿不同风格的造型，挑战主题搭配。无需登录，支持保存写真和开源改造。"
+    />
+    <meta name="theme-color" content="#fffaf8" />
+    <meta property="og:title" content="Muse · 星光衣橱" />
+    <meta property="og:type" content="website" />
+
+    <meta
+      property="og:description"
+      content="为清岚搭配一套造型，把你的穿搭发给朋友。开源的写真换装游戏。"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      property="og:image"
+      content="https://god2usopp.github.io/muse-closet/cover.jpg"
+    />
+    <meta
+      name="twitter:image"
+      content="https://god2usopp.github.io/muse-closet/cover.jpg"
+    />
+    <meta name="twitter:image:alt" content="清岚的写真试衣间与游戏衣橱" />
+    <script defer src="src/assets.js"></script>
+    <script defer src="src/pack.js"></script>
+    <script defer src="src/canvas.js"></script>
+    <script defer src="src/jewelry.js"></script>
+    <script defer src="src/nails.js"></script>
+    <script defer src="src/hosiery.js"></script>
+    <script defer src="src/portrait.js"></script>
+    <script defer src="src/detail.js"></script>
+    <script defer src="src/outfits.js"></script>
+
+    <script defer src="src/community.js"></script>
+    <script defer src="src/player.js"></script>
+    <script defer src="src/fast.js"></script>
+    <script defer src="src/game.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="row">
+        <div class="logo">Muse<b>✦</b></div>
+        <span class="brand">星光衣橱</span>
+      </div>
+      <div class="tools">
+        <div id="musicBox">
+          <button
+            id="music"
+            aria-label="播放音乐"
+            aria-pressed="false"
+            title="暮色丝绒 · 播放 / 暂停"
+          >
+            ♫ <span class="label">音乐</span></button
+          ><button id="levels" aria-label="音乐音量" title="音量">⌄</button>
+          <div id="musicLevel" hidden>
+            暮色丝绒 · <span id="percent">35%</span
+            ><input
+              aria-label="音量"
+              id="volume"
+              type="range"
+              min="0"
+              max="100"
+              value="35"
+            />
+          </div>
+        </div>
+        <button id="share" title="分享与开源" aria-label="分享与开源">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+          >
+            <path
+              d="M12 15V3m-5 5 5-5 5 5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"
+            /></svg
+          ><span class="wide">分享与开源</span></button
+        ><button id="undo" title="撤销 Ctrl+Z"></button
+        ><button id="redo" title="重做 Ctrl+Y"></button><span></span>
+        <button id="album" title="我的造型"></button
+        ><button class="pill dark" id="export"></button>
+      </div>
+    </header>
+    <main>
+      <section id="stage">
+        <img
+          id="entry"
+          alt="清岚 · 薄荷网球裙"
+          fetchpriority="high"
+          src="assets/entry.webp"
+        />
+        <canvas id="view"></canvas>
+        <div id="stamp"></div>
+        <div id="zoom" class="glass">
+          <button id="plus" title="放大">＋</button><em id="mag"></em
+          ><button id="minus" title="缩小">－</button>
+          <hr />
+          <button id="fit" title="查看全身"></button>
+        </div>
+        <div id="views" class="glass"></div>
+        <div id="tearHelp" hidden>在丝袜上拖动，划出破口</div>
+      </section>
+      <aside>
+        <nav id="nav"></nav>
+        <div id="rail"></div>
+        <div id="scroll">
+          <div id="section"></div>
+          <div class="grid" id="cards"></div>
+          <div id="settings"></div>
+        </div>
+        <footer>
+          <button id="reset"></button
+          ><button id="save" class="pill dark"></button>
+        </footer>
+      </aside>
+    </main>
+    <dialog id="modal">
+      <div class="spread">
+        <h2>我的造型</h2>
+        <button class="round" id="close">✕</button>
+      </div>
+      <div id="library" class="grid"></div>
+    </dialog>
+    <div id="toast" hidden></div>
+    <audio loop preload="none" id="bgm" src="assets/velvet.mp3"></audio>
+    <dialog id="community">
+      <div class="spread">
+        <h2>分享与开源</h2>
+        <button id="dismiss" class="round" aria-label="关闭">✕</button>
+      </div>
+      <p>
+        把你选的衣服、妆发和配饰分享给朋友。手绘破口与相册仅保存在当前浏览器中。
+      </p>
+      <input id="lookURL" readonly aria-label="造型链接" />
+      <div class="actions">
+        <button class="pill dark" id="copyLink">复制造型链接</button
+        ><a class="pill" id="tweet" target="_blank" rel="noopener noreferrer"
+          >在 X 分享</a
+        >
+      </div>
+      <hr />
+      <h3>一起设计 Muse</h3>
+      <p>欢迎设计新衣服、添加主题挑战，或开发自己的玩法。</p>
+      <div class="actions">
+        <a
+          class="pill dark"
+          target="_blank"
+          rel="noopener noreferrer"
+          href="https://github.com/God2Usopp/muse-closet"
+          >GitHub 仓库</a
+        >
+        <a class="pill" download="Muse-source.zip" href="Muse-source.zip"
+          >下载完整源码</a
+        ><a
+          class="pill"
+          href="https://github.com/God2Usopp/muse-closet/blob/main/CONTRIBUTING.md"
+          target="_blank"
+          rel="noopener noreferrer"
+          >开发指南</a
+        ><a href="LICENSE" download="LICENSE">MIT 许可</a>
+      </div>
+    </dialog>
+  </body>
+</html>
